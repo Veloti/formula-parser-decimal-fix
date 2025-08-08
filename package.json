@@ -66,6 +66,7 @@
   },
   "dependencies": {
     "@handsontable/formulajs": "^2.0.2",
+    "decimal.js": "^10.6.0",
     "tiny-emitter": "^2.1.0"
   },
   "jest": {
