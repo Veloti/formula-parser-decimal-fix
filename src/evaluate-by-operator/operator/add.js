@@ -1,19 +1,17 @@
-import {toNumber} from './../../helper/number';
-import {ERROR_VALUE} from './../../error';
-import Decimal from 'decimal.js';
+import { ERROR_VALUE } from './../../error';
+import { toDecimalOrThrow } from '../../helper/decimal';
 
 export const SYMBOL = '+';
 
 export default function func(first, ...rest) {
-  const result = rest
-    .map((n) => new Decimal(n.toString())) 
-    .reduce((acc, value) => acc + toNumber(value), toNumber(first));
+  // Build the accumulator from the first arg, then add the rest
+  const sum = rest.reduce((acc, v) => acc.add(toDecimalOrThrow(v)), toDecimalOrThrow(first));
 
-  if (isNaN(result)) {
+  // Robustness (usually unnecessary because invalids are filtered earlier)
+  if (!sum.isFinite() || sum.isNaN?.()) {
     throw Error(ERROR_VALUE);
   }
-
-  return result;
+  return sum.toNumber();
 }
 
 func.SYMBOL = SYMBOL;

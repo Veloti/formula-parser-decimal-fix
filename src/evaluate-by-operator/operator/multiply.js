@@ -1,16 +1,17 @@
-import {toNumber} from './../../helper/number';
-import {ERROR_VALUE} from './../../error';
+import { ERROR_VALUE } from './../../error';
+import { toDecimalOrThrow } from '../../helper/decimal';
 
 export const SYMBOL = '*';
 
 export default function func(first, ...rest) {
-  const result = rest.reduce((acc, value) => acc * toNumber(value), toNumber(first));
-
-  if (isNaN(result)) {
+  let acc = toDecimalOrThrow(first);
+  for (const v of rest) {
+    acc = acc.mul(toDecimalOrThrow(v));
+  }
+  if (!acc.isFinite() || (acc.isNaN && acc.isNaN())) {
     throw Error(ERROR_VALUE);
   }
-
-  return result;
+  return acc.toNumber();
 }
 
 func.SYMBOL = SYMBOL;

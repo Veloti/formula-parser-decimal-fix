@@ -1,19 +1,23 @@
-import {toNumber} from './../../helper/number';
-import {ERROR_DIV_ZERO, ERROR_VALUE} from './../../error';
+import { ERROR_DIV_ZERO, ERROR_VALUE } from './../../error';
+import { toDecimalOrThrow } from '../../helper/decimal';
 
 export const SYMBOL = '/';
 
 export default function func(first, ...rest) {
-  const result = rest.reduce((acc, value) => acc / toNumber(value), toNumber(first));
+  let acc = toDecimalOrThrow(first);
 
-  if (result === Infinity) {
-    throw Error(ERROR_DIV_ZERO);
+  for (const v of rest) {
+    const d = toDecimalOrThrow(v);
+    if (d.isZero()) {
+      throw Error(ERROR_DIV_ZERO);
+    }
+    acc = acc.div(d);
   }
-  if (isNaN(result)) {
+
+  if (!acc.isFinite() || (acc.isNaN && acc.isNaN())) {
     throw Error(ERROR_VALUE);
   }
-
-  return result;
+  return acc.toNumber();
 }
 
 func.SYMBOL = SYMBOL;
