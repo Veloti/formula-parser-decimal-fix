@@ -1,6 +1,6 @@
 {
   "name": "@veloti/hot-formula-parser",
-  "version": "4.0.1-veloti.2",
+  "version": "4.0.1-veloti.3",
   "types": "./index.d.ts",
   "publishConfig": {
     "access": "public"
@@ -15,8 +15,11 @@
     "index.js",
     "index.mjs",
     "index.d.ts",
-    "tmp/**/*",
-    "dist/**/*",
+    "tmp/**/*.js",
+    "tmp/**/*.mjs",
+    "!tmp/dist/**",
+    "dist/*.min.js",
+    "dist/formula-parser.js",
     "LICENSE",
     "README.md"
   ],
@@ -30,7 +33,7 @@
     "clean": "rimraf tmp coverage",
     "lint": "eslint src test",
     "check": "npm run lint && npm run test",
-    "test": "cross-env BABEL_ENV=commonjs jest",
+    "test": "cross-env BABEL_ENV=commonjs jest --silent=false",
     "coverage": "cross-env BABEL_ENV=commonjs jest --coverage",
     "build": "npm run build:commonjs && npm run build:es && npm run build:umd && npm run build:umd:min",
     "build:commonjs": "cross-env BABEL_ENV=commonjs babel src --out-dir tmp",
